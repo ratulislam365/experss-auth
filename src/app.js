@@ -4,6 +4,10 @@ import helmet from 'helmet';
 import cors from 'cors';
 import { authRouter } from './routes/auth.routes.js';
 import { errorHandler } from './middlewares/error.middleware.js';
+import packageRoutes from './routes/package.routes.js';
+import adminPackageRoutes from './routes/admin.package.routes.js';
+import orderRoutes from "./routes/order.routes.js";
+import adminOrderRoutes from "./routes/admin.order.routes.js";
 
 
 
@@ -20,8 +24,13 @@ app.use(express.urlencoded({ extended: true }));
 // Routes
 app.use('/api/auth', authRouter);
 
+// packageRoutes manegmant
+app.use('/api', packageRoutes);
+app.use('/api', adminPackageRoutes);
 
-
+// order managemanet
+app.use("/api/orders", orderRoutes);
+app.use("/api/admin/orders", adminOrderRoutes);
 
 
 export default app;
